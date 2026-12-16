@@ -1,0 +1,66 @@
+{
+  "name": "dsh-ov-observatory",
+  "version": "1.0.0",
+  "description": "Read-only OpenViking Observatory plugin for DeepSeek Harness (DSH): VFS L0/L1/L2 browser, deterministic resource clustering, and passive engineering ops telemetry.",
+  "license": "Apache-2.0",
+  "author": "gallonp <gallonpig@gmail.com>",
+  "type": "module",
+  "icon": "./icon.svg",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gallonp/dsh-ov-observatory.git"
+  },
+  "homepage": "https://github.com/gallonp/dsh-ov-observatory#readme",
+  "bugs": {
+    "url": "https://github.com/gallonp/dsh-ov-observatory/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "openviking",
+    "observability",
+    "telemetry",
+    "vfs",
+    "context-database"
+  ],
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": "^0.3.0-rc.2"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "LICENSE",
+    "README.md",
+    "README.zh-CN.md"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && for f in lib/*.mjs test/*.test.mjs; do node --check \"$f\" || exit 1; done",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
