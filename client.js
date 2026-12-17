@@ -1,26 +1,26 @@
 /**
- * dsh-ov-observatory — Browser Client half for DSH Web GUI (0.3.0-rc.2)
+ * dsh-ov-lens — Browser Client half for DSH Web GUI (0.3.0-rc.2)
  *
  * Uses only host-provided React, --dsw-alias-* theme tokens, ctx.locale, and ctx.slots.
  * Strictly read-only: no edit, delete, create, or write actions.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-ov-observatory',
+  id: 'dsh-ov-lens',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
     const { useState, useEffect, useMemo, useCallback, useRef } = React;
 
-    const PANEL_ID = 'ov-observatory';
+    const PANEL_ID = 'ov-lens';
     const PANEL_ORDER = 15;
-    const LOCALE_NS = 'ov-observatory';
-    const STYLE_ID = 'dsh-ov-observatory-style';
+    const LOCALE_NS = 'ov-lens';
+    const STYLE_ID = 'dsh-ov-lens-style';
 
     /* ── i18n dictionaries ────────────────────────────────────────────────── */
     const DICTS = {
       zh: {
-        'nav.label': 'OV 观测台',
-        'header.title': 'OV 观测台',
+        'nav.label': 'OV 透视',
+        'header.title': 'OV 透视',
         'header.readonly': '只读模式',
         'tab.ops': '运维总览',
         'tab.resources': '资源聚类',
@@ -170,8 +170,8 @@ window.__ModuleLoader__.load({
         'diag.optionalOff': '未开启 (可选)',
       },
       en: {
-        'nav.label': 'OV Observatory',
-        'header.title': 'OV Observatory',
+        'nav.label': 'OV Lens',
+        'header.title': 'OV Lens',
         'header.readonly': 'Read-only',
         'tab.ops': 'Ops overview',
         'tab.resources': 'Resource clusters',
@@ -777,14 +777,15 @@ window.__ModuleLoader__.load({
         viewBox: '0 0 24 24',
         fill: 'none',
         stroke: 'currentColor',
-        strokeWidth: 1.5,
+        strokeWidth: 1.7,
         strokeLinecap: 'round',
         strokeLinejoin: 'round',
         'aria-hidden': true,
       },
-      h('circle', { cx: 12, cy: 12, r: 8.5 }),
-      h('path', { d: 'M12 12l5-3.5M12 7.5v4.5M7.5 15.5a5.5 5.5 0 0 1 9 0' }),
-      h('circle', { cx: 12, cy: 12, r: 1.5, fill: 'currentColor' }),
+      h('circle', { cx: 11, cy: 7.4, r: 2.2 }),
+      h('path', { d: 'M3.8 8.4L11 19.6L13.3 15.9M18.2 8.4L16.8 10.6' }),
+      h('circle', { cx: 16.2, cy: 15, r: 3.4 }),
+      h('path', { d: 'M18.8 17.6L21 19.8' }),
       );
     }
 
@@ -906,7 +907,7 @@ window.__ModuleLoader__.load({
         if (this.state.error) {
           return h('div', { className: 'ovo-root', style: { padding: 24 } },
             h('div', { className: 'ovo-card' },
-              h('h3', { style: { margin: 0 } }, 'OV Observatory render error'),
+              h('h3', { style: { margin: 0 } }, 'OV Lens render error'),
               h('pre', { className: 'ovo-mono', style: { fontSize: 12, whiteSpace: 'pre-wrap' } }, String(this.state.error?.message || this.state.error)),
             ),
           );
@@ -916,8 +917,8 @@ window.__ModuleLoader__.load({
     }
 
     /* ── Main Workbench Page ──────────────────────────────────────────────── */
-    function createObservatoryPage(ctx) {
-      return function ObservatoryPage() {
+    function createOvLensPage(ctx) {
+      return function OvLensPage() {
         const localeSvc = ctx.get('locale');
         const [, setLocaleTick] = useState(0);
         useEffect(() => (localeSvc?.subscribe ? localeSvc.subscribe(() => setLocaleTick((x) => x + 1)) : undefined), [localeSvc]);
@@ -970,7 +971,7 @@ window.__ModuleLoader__.load({
 
         const apiGet = useCallback(async (path) => {
           try {
-            const res = await fetch(`api/ov-observatory${path}`, { cache: 'no-store' });
+            const res = await fetch(`api/ov-lens${path}`, { cache: 'no-store' });
             const data = await res.json().catch(() => null);
             if (!res.ok) {
               return { ok: false, error: data?.error || `HTTP ${res.status}` };
@@ -2036,7 +2037,7 @@ window.__ModuleLoader__.load({
           };
         });
 
-        const ObservatoryPage = createObservatoryPage(ctx);
+        const OvLensPage = createOvLensPage(ctx);
 
         // Register sidebar entry + main workbench panel via host slots
         ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
@@ -2049,7 +2050,7 @@ window.__ModuleLoader__.load({
         ctx.slots.inject('main', () => ctx.slots.register({
           name: 'main',
           key: PANEL_ID,
-        }, ObservatoryPage));
+        }, OvLensPage));
       },
     };
   },

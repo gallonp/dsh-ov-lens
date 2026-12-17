@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "OV 观测台",
-    "description": "在侧边栏「OV 观测台」提供纯只读的 OpenViking 可视化工作台，包含 4 个视图：工程运维总览（今日/7天/30天调用量、耗时分位、上下文占比与 Server 组件观测）、资源读取 High-Level 确定性聚类（0 LLM Token 消耗，按需下钻）、VFS 目录与 L0/L1/L2 三层内容浏览器、以及会话调用时间线与本机 Hook/Pending 诊断。插件仅通过 Host 读取 ~/.openviking/ovcli.conf、本机 DSH 会话日志及 OpenViking Server 只读接口，不向浏览器暴露凭据，不注册模型工具，停用后立即移除全部监听与路由。"
+    "title": "OV 透视",
+    "description": "在侧边栏「OV 透视」提供纯只读的 OpenViking 可视化工作台，包含 4 个视图：工程运维总览（今日/7天/30天调用量、耗时分位、上下文占比与 Server 组件观测）、资源读取 High-Level 确定性聚类（0 LLM Token 消耗，按需下钻）、VFS 目录与 L0/L1/L2 三层内容浏览器、以及会话调用时间线与本机 Hook/Pending 诊断。插件仅通过 Host 读取 ~/.openviking/ovcli.conf、本机 DSH 会话日志及 OpenViking Server 只读接口，不向浏览器暴露凭据，不注册模型工具，停用后立即移除全部监听与路由。"
   }
 }

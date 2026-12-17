@@ -1,28 +1,29 @@
 {
-  "name": "dsh-ov-observatory",
+  "name": "dsh-ov-lens",
   "version": "1.0.0",
-  "description": "Read-only OpenViking Observatory plugin for DeepSeek Harness (DSH): VFS L0/L1/L2 browser, deterministic resource clustering, and passive engineering ops telemetry.",
+  "description": "OV Lens (OV 透视) — Read-only OpenViking dashboard & VFS L0/L1/L2 explorer plugin for DeepSeek Harness (DSH).",
   "license": "Apache-2.0",
   "author": "gallonp <gallonpig@gmail.com>",
   "type": "module",
   "icon": "./icon.svg",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gallonp/dsh-ov-observatory.git"
+    "url": "git+https://github.com/gallonp/dsh-ov-lens.git"
   },
-  "homepage": "https://github.com/gallonp/dsh-ov-observatory#readme",
+  "homepage": "https://github.com/gallonp/dsh-ov-lens#readme",
   "bugs": {
-    "url": "https://github.com/gallonp/dsh-ov-observatory/issues"
+    "url": "https://github.com/gallonp/dsh-ov-lens/issues"
   },
   "keywords": [
     "deepseek-harness",
     "dsh",
     "dsh-plugin",
     "openviking",
+    "ov-lens",
     "observability",
     "telemetry",
     "vfs",
-    "context-database"
+    "dashboard"
   ],
   "engines": {
     "node": ">=22.19.0",
@@ -45,9 +46,14 @@
     "README.md",
     "README.zh-CN.md"
   ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
   "scripts": {
     "check": "node --check index.js && node --check client.js && for f in lib/*.mjs test/*.test.mjs; do node --check \"$f\" || exit 1; done",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm run check && npm test"
   },
   "dsh": {
     "bundle": {

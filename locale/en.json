@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "OV Observatory",
-    "description": "Adds a read-only OpenViking Observatory workspace under OV Observatory in the sidebar with four tabs: Ops overview (call volume, P50/P95 latency, context share, and server observer health), Resource clusters (deterministic zero-LLM L1/L2 URI clustering with on-demand drill-down), VFS explorer (lazy directory tree, semantic/glob search, and L0/L1/L2 content preview), and Session diagnostics (per-session OV timeline, local hook-state progress, and server tasks). Reads ~/.openviking/ovcli.conf, local session logs, and read-only OpenViking REST endpoints on the Host without exposing credentials to the browser or adding model tokens. Disabling removes all listeners and routes."
+    "title": "OV Lens",
+    "description": "Adds a read-only OpenViking visualization workspace under OV Lens in the sidebar with four tabs: Ops overview (call volume, P50/P95 latency, context share, and server observer health), Resource clusters (deterministic zero-LLM L1/L2 URI clustering with on-demand drill-down), VFS explorer (lazy directory tree, semantic/glob search, and L0/L1/L2 content preview), and Session diagnostics (per-session OV timeline, local hook-state progress, and server tasks). Reads ~/.openviking/ovcli.conf, local session logs, and read-only OpenViking REST endpoints on the Host without exposing credentials to the browser or adding model tokens. Disabling removes all listeners and routes."
   }
 }

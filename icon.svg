@@ -1,7 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
-  <circle cx="18" cy="18" r="10.5" stroke="#2563EB" stroke-width="2.2"/>
-  <path d="M11.6 21.8C13.1 19.3 15.4 18 18 18C20.6 18 22.9 19.3 24.4 21.8" stroke="#0891B2" stroke-width="2" stroke-linecap="round"/>
-  <path d="M18 10.2V17.4L23.4 13.6" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="18" cy="18" r="2.2" fill="#0891B2"/>
-  <circle cx="24.5" cy="11.5" r="2" fill="#10B981"/>
+  <defs>
+    <mask id="ovlf-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36">
+      <rect width="36" height="36" fill="#FFFFFF"/>
+      <circle cx="24.2" cy="22.4" r="5.5" fill="#000000"/>
+    </mask>
+    <linearGradient id="ovlf-vl" x1="5" y1="12" x2="17" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#4338CA"/>
+    </linearGradient>
+    <linearGradient id="ovlf-vr" x1="27" y1="12" x2="16" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="ovlf-o" x1="12" y1="7" x2="20" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+    <linearGradient id="ovlf-lens" x1="19" y1="17" x2="31" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <circle cx="16.2" cy="11" r="3.3" stroke="url(#ovlf-o)" stroke-width="2.2"/>
+  <g mask="url(#ovlf-cut)">
+    <path d="M5.6 12.8L14.6 28.6C15.3 29.8 17.1 29.8 17.8 28.6L19 26.4L11.1 12.8H5.6Z" fill="url(#ovlf-vl)"/>
+    <path d="M26.8 12.8L17.8 28.6C17.1 29.8 15.3 29.8 14.6 28.6L13.4 26.4L21.3 12.8H26.8Z" fill="url(#ovlf-vr)" fill-opacity="0.92"/>
+  </g>
+  <circle cx="24.2" cy="22.4" r="4.6" stroke="url(#ovlf-lens)" stroke-width="2.2"/>
+  <path d="M27.7 25.9L30.8 29" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/>
 </svg>

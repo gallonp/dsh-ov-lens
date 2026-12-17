@@ -1,4 +1,4 @@
 - insert:
-    - id: ov-observatory
-      name: 'dsh-ov-observatory'
+    - id: ov-lens
+      name: 'dsh-ov-lens'
       config: {}

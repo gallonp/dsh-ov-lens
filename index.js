@@ -1,7 +1,7 @@
 /**
- * dsh-ov-observatory — Host plugin
+ * dsh-ov-lens — Host plugin
  *
- * Strictly read-only OpenViking Observatory:
+ * Strictly read-only OpenViking Lens (OV 透视):
  * - Passive non-blocking telemetry hooks (`tools/execute` + `session/event`)
  * - Incremental watermark-cached historical backfill via `ctx.sessionQuery`
  * - Carrier-neutral authenticated read-only Fetch routes via `ctx.connection.fetch`
@@ -12,7 +12,7 @@ import { createOvClient, parseObserverSummary, readLocalHookDiagnostics } from '
 import { createTelemetryStore } from './lib/telemetry.mjs';
 import { normalizeVikingUri, parseOvCliCommand } from './lib/uri-cluster.mjs';
 
-export const name = 'ov-observatory';
+export const name = 'ov-lens';
 export const inject = ['connection'];
 
 function jsonResponse(status, payload) {
@@ -76,7 +76,7 @@ export function apply(ctx, config = {}) {
   const routes = [
     // ── Server overview (status + stats/memories + observer/* + tasks + local) ──
     {
-      path: '/api/ov-observatory/server/overview',
+      path: '/api/ov-lens/server/overview',
       async handle(url, forceRefresh) {
         if (forceRefresh) ov.clearCache();
         const [statusRes, memStatsRes, sysRes, retRes, modRes, fsRes, tasksRes] = await Promise.all([
@@ -118,7 +118,7 @@ export function apply(ctx, config = {}) {
 
     // ── Tab 1: Ops summary ──
     {
-      path: '/api/ov-observatory/ops/summary',
+      path: '/api/ov-lens/ops/summary',
       async handle(url, forceRefresh) {
         const range = ['today', '7d', '30d'].includes(url.searchParams.get('range'))
           ? url.searchParams.get('range')
@@ -130,7 +130,7 @@ export function apply(ctx, config = {}) {
 
     // ── Tab 2: Resource clusters ──
     {
-      path: '/api/ov-observatory/resources/clusters',
+      path: '/api/ov-lens/resources/clusters',
       async handle(url, forceRefresh) {
         const range = ['today', '7d', '30d'].includes(url.searchParams.get('range'))
           ? url.searchParams.get('range')
@@ -145,7 +145,7 @@ export function apply(ctx, config = {}) {
 
     // ── Tab 3: VFS directory listing (strictly read-only) ──
     {
-      path: '/api/ov-observatory/vfs/ls',
+      path: '/api/ov-lens/vfs/ls',
       async handle(url, forceRefresh) {
         const uri = normalizeVikingUri(url.searchParams.get('uri') || 'viking://');
         if (!uri) return jsonResponse(400, { ok: false, error: 'Valid viking:// URI required' });
@@ -184,7 +184,7 @@ export function apply(ctx, config = {}) {
 
     // ── Tab 3: VFS L0/L1/L2 content + stat + attrs + 7d read heat ──
     {
-      path: '/api/ov-observatory/vfs/content',
+      path: '/api/ov-lens/vfs/content',
       async handle(url, forceRefresh) {
         const uri = normalizeVikingUri(url.searchParams.get('uri') || '');
         if (!uri) return jsonResponse(400, { ok: false, error: 'Valid viking:// URI required' });
@@ -234,7 +234,7 @@ export function apply(ctx, config = {}) {
 
     // ── Tab 3: VFS read-only search (semantic /search/find or path /search/glob) ──
     {
-      path: '/api/ov-observatory/vfs/search',
+      path: '/api/ov-lens/vfs/search',
       async handle(url) {
         const q = String(url.searchParams.get('q') || '').trim();
         const mode = url.searchParams.get('mode') === 'glob' ? 'glob' : 'find';
@@ -304,7 +304,7 @@ export function apply(ctx, config = {}) {
 
     // ── Tab 4: Sessions list + hook-state diagnostics ──
     {
-      path: '/api/ov-observatory/ops/sessions',
+      path: '/api/ov-lens/ops/sessions',
       async handle(url, forceRefresh) {
         const range = ['today', '7d', '30d'].includes(url.searchParams.get('range'))
           ? url.searchParams.get('range')
@@ -316,7 +316,7 @@ export function apply(ctx, config = {}) {
 
     // ── Tab 4: Per-session OV timeline (?id=...) ──
     {
-      path: '/api/ov-observatory/ops/session',
+      path: '/api/ov-lens/ops/session',
       async handle(url) {
         const sid = String(url.searchParams.get('id') || '').trim();
         if (!sid) return jsonResponse(400, { ok: false, error: 'Missing session id' });
@@ -348,5 +348,5 @@ export function apply(ctx, config = {}) {
       await Promise.all(disposers.map((d) => Promise.resolve(d()).catch(() => {})));
       telemetry.dispose();
     };
-  }, 'ovObservatory.lifecycle');
+  }, 'ovLens.lifecycle');
 }
