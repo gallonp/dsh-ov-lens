@@ -1,6 +1,6 @@
 {
   "name": "dsh-ov-lens",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "OV Lens (OV 透视) — Read-only OpenViking dashboard & VFS L0/L1/L2 explorer plugin for DeepSeek Harness (DSH).",
   "license": "Apache-2.0",
   "author": "gallonp <gallonpig@gmail.com>",
