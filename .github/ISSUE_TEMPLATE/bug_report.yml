@@ -1,0 +1,30 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in OV Lens
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to see.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open OV Lens -> Tab ...
+        2. Click ...
+        3. See error ...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: DSH version, OS (Desktop vs Web), dsh-ov-lens version, OpenViking server version.
+      placeholder: "DSH 0.3.0-rc.2 Desktop / macOS / dsh-ov-lens 1.0.0"
+    validations:
+      required: true
