@@ -52,7 +52,7 @@
 ## 安装方式
 
 ### 前置条件
-- DeepSeek Harness `^0.3.0-rc.2`（桌面端 Desktop 或 Web GUI）
+- DeepSeek Harness `^0.3.0-rc.2 || ^0.4.0-rc.2`（桌面端 Desktop 或 Web GUI，已在 `0.4.0-rc.2` 验证）
 - Node.js `>= 22.19.0`
 - 本机已配置 `~/.openviking/ovcli.conf`（安装过 `@openviking/dsh-memory-plugin` 即可自动复用，无需重复配置）
 

@@ -90,7 +90,7 @@ flowchart LR
 ## Installation
 
 ### Prerequisites
-- DeepSeek Harness `^0.3.0-rc.2` (Desktop or Web GUI)
+- DeepSeek Harness `^0.3.0-rc.2 || ^0.4.0-rc.2` (Desktop or Web GUI; verified on `0.4.0-rc.2`)
 - Node.js `>= 22.19.0`
 - Configured OpenViking connection in `~/.openviking/ovcli.conf` (automatically reused if `@openviking/dsh-memory-plugin` is already installed)
 
